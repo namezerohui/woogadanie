@@ -42,34 +42,42 @@
   }
   
   #character {
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 80%;
-        width: auto;
-        max-width: 90vw;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        pointer-events: none;
-        z-index: 2;
-      }
-      
-      #character img {
-        max-height: 100%;
-        max-width: 100%;
-        object-fit: contain;
-        user-select: none;
-        -webkit-user-drag: none;
-      }
-      
-      @media (max-width: 600px) {
-        #character {
-          height: 70%;
-          bottom: 22%;
-        }
-      }
+    position: absolute;
+    bottom: 0;               /* контейнер у самого низа */
+    left: 50%;
+    transform: translateX(-50%);
+    height: 80%;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  #character img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;  /* ← прижимает картинку к низу контейнера */
+    display: block;           /* убирает строчный отступ под картинкой */
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  
+  @media (max-width: 600px) {
+    #character {
+      height: 66vh;           
+      bottom: 0;               
+      width: 100%;
+    }
+  
+    #character img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+    }
+  }
   
   
   #dialog-box {
@@ -229,5 +237,8 @@
 
 button, input, textarea, select {
     font-family: inherit;
+  }
+  #dialog-box.hidden {
+    display: none;
   }
  
